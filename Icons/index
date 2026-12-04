@@ -168,6 +168,13 @@
 			<key>path</key>
 			<string>Icons/ManagedPreferencesApplications/com.1password.1password.png</string>
 		</dict>
+		<key>com.DigiDNA.iMazingProfileEditorMac</key>
+		<dict>
+			<key>hash</key>
+			<string>d97120685a25ec9757dcc0b2036eb5a6</string>
+			<key>path</key>
+			<string>Icons/ManagedPreferencesApplications/com.DigiDNA.iMazingProfileEditorMac.png</string>
+		</dict>
 		<key>com.ThomsonResearchSoft.EndNote</key>
 		<dict>
 			<key>hash</key>
@@ -336,6 +343,13 @@
 			<key>path</key>
 			<string>Icons/ManagedPreferencesApplications/com.fxfactory.FxFactory.png</string>
 		</dict>
+		<key>com.gilburns.patcher</key>
+		<dict>
+			<key>hash</key>
+			<string>c7002459026c2cf15053e89b303c82ba</string>
+			<key>path</key>
+			<string>Icons/ManagedPreferencesApplications/com.gilburns.patcher.png</string>
+		</dict>
 		<key>com.gingerlabs.notability-macOS</key>
 		<dict>
 			<key>hash</key>
@@ -360,7 +374,7 @@
 		<key>com.github.macadmins.SupportCompanion</key>
 		<dict>
 			<key>hash</key>
-			<string>fa537e839b782631d8c7bdecdeea2a10</string>
+			<string>1f4189b34e6081736152b88b6504a25a</string>
 			<key>path</key>
 			<string>Icons/ManagedPreferencesApplications/com.github.macadmins.SupportCompanion.png</string>
 		</dict>
@@ -426,6 +440,13 @@
 			<string>c938b2520434547d3ab1c0b764d96c72</string>
 			<key>path</key>
 			<string>Icons/ManagedPreferencesApplications/com.grammarly.ProjectLlama.png</string>
+		</dict>
+		<key>com.granola.app</key>
+		<dict>
+			<key>hash</key>
+			<string>c8c6a13d1ed063eaf09fafe86370fb93</string>
+			<key>path</key>
+			<string>Icons/ManagedPreferencesApplications/com.granola.app.png</string>
 		</dict>
 		<key>com.hjuutilainen.MunkiAdmin</key>
 		<dict>
@@ -658,6 +679,13 @@
 			<key>path</key>
 			<string>Icons/ManagedPreferencesApplications/com.microsoft.wdav.png</string>
 		</dict>
+		<key>com.missiveapp.osx</key>
+		<dict>
+			<key>hash</key>
+			<string>34aa307bdc490412d87d216ed22f2d2a</string>
+			<key>path</key>
+			<string>Icons/ManagedPreferencesApplications/com.missiveapp.osx.png</string>
+		</dict>
 		<key>com.northpolesec.santa</key>
 		<dict>
 			<key>hash</key>
@@ -678,6 +706,13 @@
 			<string>3dab3be0adce6e962544983c8dca9d66</string>
 			<key>path</key>
 			<string>Icons/ManagedPreferencesApplications/com.okta.mobile.auth-service-extension.png</string>
+		</dict>
+		<key>com.openai.codex</key>
+		<dict>
+			<key>hash</key>
+			<string>f8409fb7444ada124b13151bcd9fc035</string>
+			<key>path</key>
+			<string>Icons/ManagedPreferencesApplications/com.openai.codex.png</string>
 		</dict>
 		<key>com.papercut.printdeploy.client</key>
 		<dict>
@@ -749,6 +784,13 @@
 			<key>path</key>
 			<string>Icons/ManagedPreferencesApplications/com.todesktop.230313mzl4w4u92.png</string>
 		</dict>
+		<key>com.trelica.macapp</key>
+		<dict>
+			<key>hash</key>
+			<string>a3c8e390ac2755fe87d57ecbfc8e4f4c</string>
+			<key>path</key>
+			<string>Icons/ManagedPreferencesApplications/com.trelica.macapp.png</string>
+		</dict>
 		<key>com.trusourcelabs.NoMAD</key>
 		<dict>
 			<key>hash</key>
@@ -762,6 +804,13 @@
 			<string>bdc02ea844b74ff6e3a0a52a5f4e1629</string>
 			<key>path</key>
 			<string>Icons/ManagedPreferencesApplications/com.twingate.macos.png</string>
+		</dict>
+		<key>com.twocanoes.dfu-blaster-pro</key>
+		<dict>
+			<key>hash</key>
+			<string>21963db42730a6744093fa618cc4728d</string>
+			<key>path</key>
+			<string>Icons/ManagedPreferencesApplications/com.twocanoes.dfu-blaster-pro.png</string>
 		</dict>
 		<key>com.twocanoes.xcreds</key>
 		<dict>
@@ -846,6 +895,13 @@
 			<string>d417d70c3fd535a97803e8d344a93c90</string>
 			<key>path</key>
 			<string>Icons/ManagedPreferencesApplications/fr.handbrake.HandBrake.png</string>
+		</dict>
+		<key>fr.jeremyb.sumb</key>
+		<dict>
+			<key>hash</key>
+			<string>28c3653f9950c7fad0a3c164d92b940c</string>
+			<key>path</key>
+			<string>Icons/ManagedPreferencesApplications/fr.jeremyb.sumb.png</string>
 		</dict>
 		<key>io.macadmins.Outset</key>
 		<dict>
@@ -1706,6 +1762,6 @@
 		</dict>
 	</dict>
 	<key>date</key>
-	<date>2026-08-12T17:22:57Z</date>
+	<date>2026-12-02T17:47:57Z</date>
 </dict>
 </plist>

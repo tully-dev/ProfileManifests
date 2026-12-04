@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>pfm_description</key>
-	<string>Configures Privacy Preferences Policy Control settings</string>
+	<string>The payload that configures privacy preferences.</string>
 	<key>pfm_documentation_url</key>
-	<string>https://developer.apple.com/documentation/devicemanagement/privacypreferencespolicycontrol/services-data.dictionary</string>
+	<string>https://developer.apple.com/documentation/devicemanagement/privacypreferencespolicycontrol</string>
 	<key>pfm_domain</key>
 	<string>com.apple.TCC.configuration-profile-policy</string>
 	<key>pfm_format_version</key>
@@ -13,7 +13,7 @@
 	<key>pfm_interaction</key>
 	<string>combined</string>
 	<key>pfm_last_modified</key>
-	<date>2026-06-23T15:59:45Z</date>
+	<date>2026-09-17T18:53:46Z</date>
 	<key>pfm_macos_min</key>
 	<string>10.14</string>
 	<key>pfm_platforms</key>
@@ -133,9 +133,10 @@ During a profile replacement, the system updates payloads with the same 'Payload
 			<array>
 				<dict>
 					<key>pfm_description</key>
-					<string>Specifies the policies for the app via the Accessibility subsystem. The ability to grant access by this profile is deprecated as of macOS 26.2, and will be removed in macOS 27.0.</string>
+					<string>Specifies the policies for the app via the Accessibility subsystem. In macOS 27.0, the device shows a non-blocking notification for each application when this setting is applied, and it allows the user to make changes to the setting in the System Settings app.
+Deprecated: use the 'Privacy' key in the declarative management 'com.apple.configuration.app.settings' configuration.</string>
 					<key>pfm_macos_deprecated</key>
-					<string>26.2</string>
+					<string>27.0</string>
 					<key>pfm_macos_min</key>
 					<string>10.14</string>
 					<key>pfm_name</key>
@@ -144,16 +145,21 @@ During a profile replacement, the system updates payloads with the same 'Payload
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
+							<key>pfm_macos_deprecated</key>
+							<string>27.0</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -167,7 +173,9 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -189,7 +197,9 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -200,8 +210,12 @@ During a profile replacement, the system updates payloads with the same 'Payload
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -211,12 +225,23 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The user cannot change this value and will not be prompted.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Allow': Access is granted.
+'Deny': Access is denied.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
 									<array>
 										<string>Allow</string>
+										<string>Deny</string>
+									</array>
+									<key>pfm_range_list_titles</key>
+									<array>
+										<string>Allow (deprecated 26.2, removed 27.0)</string>
 										<string>Deny</string>
 									</array>
 									<key>pfm_title</key>
@@ -226,9 +251,11 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
 									<key>pfm_name</key>
 									<string>Comment</string>
 									<key>pfm_title</key>
@@ -237,8 +264,6 @@ During a profile replacement, the system updates payloads with the same 'Payload
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
@@ -251,6 +276,8 @@ During a profile replacement, the system updates payloads with the same 'Payload
 					<string>com.apple.TCC.configuration-profile-policy.services</string>
 				</dict>
 				<dict>
+					<key>pfm_description</key>
+					<string>Specifies the policies for the app sending restricted AppleEvents to another process.</string>
 					<key>pfm_description_reference</key>
 					<string>Specifies the policies for the app sending restricted AppleEvents to another process.</string>
 					<key>pfm_macos_min</key>
@@ -261,16 +288,17 @@ During a profile replacement, the system updates payloads with the same 'Payload
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -284,7 +312,7 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -306,7 +334,7 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -317,8 +345,10 @@ During a profile replacement, the system updates payloads with the same 'Payload
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -328,7 +358,11 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The user cannot change this value and will not be prompted.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Allow': Access is granted.
+'Deny': Access is denied.</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
@@ -343,7 +377,7 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The identifier of the process receiving an ApplEvent sent by the Identifier process.</string>
+									<string>The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services.</string>
 									<key>pfm_name</key>
 									<string>AEReceiverIdentifier</string>
 									<key>pfm_require</key>
@@ -355,7 +389,7 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of AEReceiverIdentifier value.</string>
+									<string>The type of AEReceiverIdentifier value, either 'bundleID' or 'path'. This setting is required for AppleEvents service; not valid for other services.</string>
 									<key>pfm_name</key>
 									<string>AEReceiverIdentifierType</string>
 									<key>pfm_range_list</key>
@@ -377,7 +411,7 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Code requirement for the receiving binary.</string>
+									<string>The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services.</string>
 									<key>pfm_name</key>
 									<string>AEReceiverCodeRequirement</string>
 									<key>pfm_require</key>
@@ -389,7 +423,7 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
 									<key>pfm_name</key>
@@ -400,8 +434,6 @@ During a profile replacement, the system updates payloads with the same 'Payload
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
@@ -415,7 +447,10 @@ During a profile replacement, the system updates payloads with the same 'Payload
 				</dict>
 				<dict>
 					<key>pfm_description</key>
-					<string>Specifies the policies for the app to access Bluetooth devices.</string>
+					<string>Specifies the policies for the app to access Bluetooth devices.
+Deprecated: use the 'Privacy' key in the declarative management 'com.apple.configuration.app.settings' configuration.</string>
+					<key>pfm_macos_deprecated</key>
+					<string>27.0</string>
 					<key>pfm_macos_min</key>
 					<string>11.0</string>
 					<key>pfm_name</key>
@@ -424,16 +459,25 @@ During a profile replacement, the system updates payloads with the same 'Payload
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
+							<key>pfm_macos_deprecated</key>
+							<string>27.0</string>
+							<key>pfm_macos_min</key>
+							<string>11.0</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -447,7 +491,11 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -469,7 +517,11 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -480,8 +532,14 @@ During a profile replacement, the system updates payloads with the same 'Payload
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -491,7 +549,13 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The user cannot change this value and will not be prompted.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Allow': Access is granted.
+'Deny': Access is denied.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
@@ -504,9 +568,13 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Comment</string>
 									<key>pfm_title</key>
@@ -515,8 +583,6 @@ During a profile replacement, the system updates payloads with the same 'Payload
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
@@ -527,6 +593,8 @@ During a profile replacement, the system updates payloads with the same 'Payload
 					<string>array</string>
 				</dict>
 				<dict>
+					<key>pfm_description</key>
+					<string>Specifies the policies for calendar information managed by the Calendar.app.</string>
 					<key>pfm_description_reference</key>
 					<string>Specifies the policies for calendar information managed by the Calendar.app.</string>
 					<key>pfm_macos_min</key>
@@ -537,16 +605,17 @@ During a profile replacement, the system updates payloads with the same 'Payload
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -560,7 +629,7 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -582,7 +651,7 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -593,8 +662,10 @@ During a profile replacement, the system updates payloads with the same 'Payload
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -604,7 +675,11 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>If set to Allowed, access is granted. If set to Deny, access is denied. The user will not be prompted and cannot change this value.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Allow': Access is granted.
+'Deny': Access is denied.</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
@@ -619,7 +694,7 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
 									<key>pfm_name</key>
@@ -630,8 +705,6 @@ During a profile replacement, the system updates payloads with the same 'Payload
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
@@ -644,8 +717,12 @@ During a profile replacement, the system updates payloads with the same 'Payload
 					<string>com.apple.TCC.configuration-profile-policy.services</string>
 				</dict>
 				<dict>
+					<key>pfm_description</key>
+					<string>A system camera. A profile can't grant access to the camera; it can only deny it.</string>
 					<key>pfm_description_reference</key>
 					<string>A system camera. Access to the camera cannot be given in a profile; it can only be denied.</string>
+					<key>pfm_macos_deprecated</key>
+					<string>27.0</string>
 					<key>pfm_macos_min</key>
 					<string>10.14</string>
 					<key>pfm_name</key>
@@ -654,16 +731,21 @@ During a profile replacement, the system updates payloads with the same 'Payload
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
+							<key>pfm_macos_deprecated</key>
+							<string>27.0</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -677,7 +759,9 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -699,7 +783,9 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -710,8 +796,12 @@ During a profile replacement, the system updates payloads with the same 'Payload
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -721,7 +811,13 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Access to the camera cannot be given in a profile; it can only be denied.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Allow': Access is granted.
+'Deny': Access is denied.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
@@ -735,9 +831,11 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
 									<key>pfm_name</key>
 									<string>Comment</string>
 									<key>pfm_title</key>
@@ -746,8 +844,6 @@ During a profile replacement, the system updates payloads with the same 'Payload
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
@@ -760,6 +856,8 @@ During a profile replacement, the system updates payloads with the same 'Payload
 					<string>com.apple.TCC.configuration-profile-policy.services</string>
 				</dict>
 				<dict>
+					<key>pfm_description</key>
+					<string>Specifies the policies for contact information managed by the Contacts.app.</string>
 					<key>pfm_description_reference</key>
 					<string>Specifies the policies for contact information managed by the Contacts.app.</string>
 					<key>pfm_macos_min</key>
@@ -770,16 +868,17 @@ During a profile replacement, the system updates payloads with the same 'Payload
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -793,7 +892,7 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -815,7 +914,7 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -826,8 +925,10 @@ During a profile replacement, the system updates payloads with the same 'Payload
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -837,7 +938,11 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The user cannot change this value and will not be prompted.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Allow': Access is granted.
+'Deny': Access is denied.</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
@@ -852,7 +957,7 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
 									<key>pfm_name</key>
@@ -863,8 +968,6 @@ During a profile replacement, the system updates payloads with the same 'Payload
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
@@ -877,6 +980,8 @@ During a profile replacement, the system updates payloads with the same 'Payload
 					<string>com.apple.TCC.configuration-profile-policy.services</string>
 				</dict>
 				<dict>
+					<key>pfm_description</key>
+					<string>Allows a File Provider application to know when the user is using files managed by the File Provider.</string>
 					<key>pfm_description_reference</key>
 					<string>Allows a File Provider application to know when the user is using files managed by the File Provider.</string>
 					<key>pfm_macos_min</key>
@@ -887,16 +992,21 @@ During a profile replacement, the system updates payloads with the same 'Payload
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
+							<key>pfm_macos_min</key>
+							<string>10.15</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -910,7 +1020,9 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -932,7 +1044,9 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -943,8 +1057,12 @@ During a profile replacement, the system updates payloads with the same 'Payload
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -954,7 +1072,11 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The user cannot change this value and will not be prompted.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Allow': Access is granted.
+'Deny': Access is denied.</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
@@ -969,9 +1091,11 @@ During a profile replacement, the system updates payloads with the same 'Payload
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>Comment</string>
 									<key>pfm_title</key>
@@ -980,8 +1104,6 @@ During a profile replacement, the system updates payloads with the same 'Payload
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
@@ -992,6 +1114,8 @@ During a profile replacement, the system updates payloads with the same 'Payload
 					<string>com.apple.TCC.configuration-profile-policy.services</string>
 				</dict>
 				<dict>
+					<key>pfm_description</key>
+					<string>Allows the application to use CoreGraphics and HID APIs to listen to (receive) CGEvents and HID events from all processes. A profile can't grant access to these events; it can only deny it.</string>
 					<key>pfm_description_reference</key>
 					<string>Allows the application to use CoreGraphics and HID APIs to listen to (receive) CGEvents and HID events from all processes.
 Approval cannot be applied in a profile; the only option is to enable standard (non-admin) users to change the setting, or deny.
@@ -1007,16 +1131,21 @@ Approval cannot be applied in a profile; the only option is to enable standard (
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
+							<key>pfm_macos_min</key>
+							<string>10.15</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -1030,7 +1159,9 @@ Approval cannot be applied in a profile; the only option is to enable standard (
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -1052,7 +1183,9 @@ Approval cannot be applied in a profile; the only option is to enable standard (
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -1063,8 +1196,12 @@ Approval cannot be applied in a profile; the only option is to enable standard (
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -1074,27 +1211,28 @@ Approval cannot be applied in a profile; the only option is to enable standard (
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>'AllowStandardUserToSetSystemService' allows a standard (non-admin) user to configure the permissions for the specified app.
-Approval cannot be applied in a profile; the only option is to enable standard (non-admin) users to change the setting, or deny.
-If set to Deny, the setting is not changeable and the user will not be prompted.
-If no value is provided, the default is to only allow an administrator account change the setting.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Deny': Access is denied.
+'AllowStandardUserToSetSystemService': Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization.</string>
 									<key>pfm_macos_min</key>
 									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
 									<array>
-										<string>AllowStandardUserToSetSystemService</string>
 										<string>Deny</string>
+										<string>AllowStandardUserToSetSystemService</string>
 									</array>
 									<key>pfm_type</key>
 									<string>string</string>
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>Comment</string>
 									<key>pfm_title</key>
@@ -1103,8 +1241,6 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
@@ -1115,6 +1251,8 @@ If no value is provided, the default is to only allow an administrator account c
 					<string>com.apple.TCC.configuration-profile-policy.services</string>
 				</dict>
 				<dict>
+					<key>pfm_description</key>
+					<string>Allows the application to access Apple Music, music and video activity, and the media library.</string>
 					<key>pfm_description_reference</key>
 					<string>Allows the application to access Apple Music, music and video activity, and the media library.</string>
 					<key>pfm_macos_min</key>
@@ -1125,16 +1263,21 @@ If no value is provided, the default is to only allow an administrator account c
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
+							<key>pfm_macos_min</key>
+							<string>10.15</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -1148,7 +1291,9 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -1170,7 +1315,9 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -1181,8 +1328,12 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -1192,7 +1343,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The user cannot change this value and will not be prompted.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Allow': Access is granted.
+'Deny': Access is denied.</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
@@ -1207,9 +1362,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>Comment</string>
 									<key>pfm_title</key>
@@ -1218,8 +1375,6 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
@@ -1230,8 +1385,12 @@ If no value is provided, the default is to only allow an administrator account c
 					<string>com.apple.TCC.configuration-profile-policy.services</string>
 				</dict>
 				<dict>
+					<key>pfm_description</key>
+					<string>A system microphone. A profile can't grant access to the microphone; it can only deny it.</string>
 					<key>pfm_description_reference</key>
 					<string>A system microphone. Access to the microphone cannot be given in a profile; it can only be denied.</string>
+					<key>pfm_macos_deprecated</key>
+					<string>27.0</string>
 					<key>pfm_macos_min</key>
 					<string>10.14</string>
 					<key>pfm_name</key>
@@ -1240,16 +1399,21 @@ If no value is provided, the default is to only allow an administrator account c
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
+							<key>pfm_macos_deprecated</key>
+							<string>27.0</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -1263,7 +1427,9 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -1285,7 +1451,9 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -1296,8 +1464,12 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -1307,7 +1479,13 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Access to the microphone cannot be given in a profile; it can only be denied.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Allow': Access is granted.
+'Deny': Access is denied.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
@@ -1321,9 +1499,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
 									<key>pfm_name</key>
 									<string>Comment</string>
 									<key>pfm_title</key>
@@ -1332,8 +1512,6 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
@@ -1346,6 +1524,8 @@ If no value is provided, the default is to only allow an administrator account c
 					<string>com.apple.TCC.configuration-profile-policy.services</string>
 				</dict>
 				<dict>
+					<key>pfm_description</key>
+					<string>The pictures managed by the Photos app in '~/Pictures/.photoslibrary'.</string>
 					<key>pfm_description_reference</key>
 					<string>Pictures managed by Photos.app in ~/Pictures/.photoslibrary.</string>
 					<key>pfm_macos_min</key>
@@ -1356,16 +1536,17 @@ If no value is provided, the default is to only allow an administrator account c
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -1379,7 +1560,7 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -1401,7 +1582,7 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -1412,8 +1593,10 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -1423,7 +1606,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The user cannot change this value and will not be prompted.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Allow': Access is granted.
+'Deny': Access is denied.</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
@@ -1438,7 +1625,7 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
 									<key>pfm_name</key>
@@ -1449,8 +1636,6 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
@@ -1473,16 +1658,17 @@ If no value is provided, the default is to only allow an administrator account c
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -1496,7 +1682,7 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -1518,7 +1704,7 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -1529,8 +1715,10 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -1540,7 +1728,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The user cannot change this value and will not be prompted.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Allow': Access is granted.
+'Deny': Access is denied.</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
@@ -1555,7 +1747,7 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
 									<key>pfm_name</key>
@@ -1566,8 +1758,6 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
@@ -1580,6 +1770,8 @@ If no value is provided, the default is to only allow an administrator account c
 					<string>com.apple.TCC.configuration-profile-policy.services</string>
 				</dict>
 				<dict>
+					<key>pfm_description</key>
+					<string>Specifies the policies for reminders information managed by the Reminders app.</string>
 					<key>pfm_description_reference</key>
 					<string>Specifies the policies for reminders information managed by the Reminders app.</string>
 					<key>pfm_macos_min</key>
@@ -1590,16 +1782,17 @@ If no value is provided, the default is to only allow an administrator account c
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -1613,7 +1806,7 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -1635,7 +1828,7 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -1646,8 +1839,10 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -1657,7 +1852,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The user cannot change this value and will not be prompted.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Allow': Access is granted.
+'Deny': Access is denied.</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
@@ -1672,7 +1871,7 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
 									<key>pfm_name</key>
@@ -1683,8 +1882,6 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
@@ -1697,6 +1894,8 @@ If no value is provided, the default is to only allow an administrator account c
 					<string>com.apple.TCC.configuration-profile-policy.services</string>
 				</dict>
 				<dict>
+					<key>pfm_description</key>
+					<string>Allows the application access to all protected files, including system administration files.</string>
 					<key>pfm_description_reference</key>
 					<string>Allows the application access to all protected files.</string>
 					<key>pfm_macos_min</key>
@@ -1707,16 +1906,17 @@ If no value is provided, the default is to only allow an administrator account c
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -1730,7 +1930,7 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -1752,7 +1952,7 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -1763,8 +1963,10 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -1774,7 +1976,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The user cannot change this value and will not be prompted.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Allow': Access is granted.
+'Deny': Access is denied.</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
@@ -1789,7 +1995,7 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
 									<key>pfm_name</key>
@@ -1800,8 +2006,6 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
@@ -1814,11 +2018,12 @@ If no value is provided, the default is to only allow an administrator account c
 					<string>com.apple.TCC.configuration-profile-policy.services</string>
 				</dict>
 				<dict>
+					<key>pfm_description</key>
+					<string>Allows the application to capture (read) the contents of the system display. A profile can't grant access to the contents; it can only deny it.</string>
 					<key>pfm_description_reference</key>
-					<string>Allows the application to capture (read) the contents of the system display.
-Approval cannot be applied in a profile; the only option is to enable standard (non-admin) users to change the setting, or deny.
-'AllowStandardUserToSetSystemService' allows a standard (non-admin) user to configure the permissions for the specified app.
-'Deny' will disable access for the specified app, and the setting is not changeable by either a standard or administrator account, and the user will not be prompted.</string>
+					<string>The 'Authorization' has one of the following possible values:
+'Deny': Access is denied.
+'AllowStandardUserToSetSystemService': Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization.</string>
 					<key>pfm_macos_min</key>
 					<string>10.15</string>
 					<key>pfm_name</key>
@@ -1827,16 +2032,21 @@ Approval cannot be applied in a profile; the only option is to enable standard (
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
+							<key>pfm_macos_min</key>
+							<string>10.15</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -1850,7 +2060,9 @@ Approval cannot be applied in a profile; the only option is to enable standard (
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -1872,7 +2084,9 @@ Approval cannot be applied in a profile; the only option is to enable standard (
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -1883,8 +2097,12 @@ Approval cannot be applied in a profile; the only option is to enable standard (
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -1894,27 +2112,28 @@ Approval cannot be applied in a profile; the only option is to enable standard (
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>'AllowStandardUserToSetSystemService' allows a standard (non-admin) user to configure the permissions for the specified app.
-Approval cannot be applied in a profile; the only option is to enable standard (non-admin) users to change the setting, or deny.
-If set to Deny, the setting is not changeable and the user will not be prompted.
-If no value is provided, the default is to only allow an administrator account change the setting.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Deny': Access is denied.
+'AllowStandardUserToSetSystemService': Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization.</string>
 									<key>pfm_macos_min</key>
 									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
 									<array>
-										<string>AllowStandardUserToSetSystemService</string>
 										<string>Deny</string>
+										<string>AllowStandardUserToSetSystemService</string>
 									</array>
 									<key>pfm_type</key>
 									<string>string</string>
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>Comment</string>
 									<key>pfm_title</key>
@@ -1923,20 +2142,25 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
 					</array>
+					<key>pfm_title</key>
+					<string>Screen &amp; System Audio Recording</string>
 					<key>pfm_type</key>
 					<string>array</string>
 					<key>pfm_value_import_processor</key>
 					<string>com.apple.TCC.configuration-profile-policy.services</string>
 				</dict>
 				<dict>
+					<key>pfm_description</key>
+					<string>Allows the application to use the system Speech Recognition facility and to send speech data to Apple.
+Deprecated: use the 'Privacy' key in the declarative management 'com.apple.configuration.app.settings' configuration.</string>
 					<key>pfm_description_reference</key>
 					<string>Allows the application to use the system Speech Recognition facility and to send speech data to Apple.</string>
+					<key>pfm_macos_deprecated</key>
+					<string>27.0</string>
 					<key>pfm_macos_min</key>
 					<string>10.15</string>
 					<key>pfm_name</key>
@@ -1945,16 +2169,25 @@ If no value is provided, the default is to only allow an administrator account c
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
+							<key>pfm_macos_deprecated</key>
+							<string>27.0</string>
+							<key>pfm_macos_min</key>
+							<string>10.15</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -1968,7 +2201,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -1990,7 +2227,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -2001,8 +2242,14 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -2012,7 +2259,13 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The user cannot change this value and will not be prompted.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Allow': Access is granted.
+'Deny': Access is denied.</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
@@ -2027,9 +2280,13 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
+									<key>pfm_macos_deprecated</key>
+									<string>27.0</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>Comment</string>
 									<key>pfm_title</key>
@@ -2038,18 +2295,20 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
 					</array>
+					<key>pfm_title</key>
+					<string>Speech Recognition</string>
 					<key>pfm_type</key>
 					<string>array</string>
 					<key>pfm_value_import_processor</key>
 					<string>com.apple.TCC.configuration-profile-policy.services</string>
 				</dict>
 				<dict>
+					<key>pfm_description</key>
+					<string>Allows the application to access files in the user's Desktop folder.</string>
 					<key>pfm_description_reference</key>
 					<string>Allows the application to access files in the user's Desktop folder.</string>
 					<key>pfm_macos_min</key>
@@ -2060,16 +2319,21 @@ If no value is provided, the default is to only allow an administrator account c
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
+							<key>pfm_macos_min</key>
+							<string>10.15</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -2083,7 +2347,9 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -2105,7 +2371,9 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -2116,8 +2384,12 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -2127,7 +2399,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The user cannot change this value and will not be prompted.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Allow': Access is granted.
+'Deny': Access is denied.</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
@@ -2142,9 +2418,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>Comment</string>
 									<key>pfm_title</key>
@@ -2153,18 +2431,20 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
 					</array>
+					<key>pfm_title</key>
+					<string>Files and Folders: Desktop Folder</string>
 					<key>pfm_type</key>
 					<string>array</string>
 					<key>pfm_value_import_processor</key>
 					<string>com.apple.TCC.configuration-profile-policy.services</string>
 				</dict>
 				<dict>
+					<key>pfm_description</key>
+					<string>Allows the application to access files in the user's Documents folder.</string>
 					<key>pfm_description_reference</key>
 					<string>Allows the application to access files in the user's Documents folder.</string>
 					<key>pfm_macos_min</key>
@@ -2175,16 +2455,21 @@ If no value is provided, the default is to only allow an administrator account c
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
+							<key>pfm_macos_min</key>
+							<string>10.15</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -2198,7 +2483,9 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -2220,7 +2507,9 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -2231,8 +2520,12 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -2242,7 +2535,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The user cannot change this value and will not be prompted.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Allow': Access is granted.
+'Deny': Access is denied.</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
@@ -2257,9 +2554,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>Comment</string>
 									<key>pfm_title</key>
@@ -2268,18 +2567,20 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
 					</array>
+					<key>pfm_title</key>
+					<string>Files and Folders: Documents Folder</string>
 					<key>pfm_type</key>
 					<string>array</string>
 					<key>pfm_value_import_processor</key>
 					<string>com.apple.TCC.configuration-profile-policy.services</string>
 				</dict>
 				<dict>
+					<key>pfm_description</key>
+					<string>Allows the application to access files in the user's Downloads folder.</string>
 					<key>pfm_description_reference</key>
 					<string>Allows the application to access files in the user's Downloads folder.</string>
 					<key>pfm_macos_min</key>
@@ -2290,16 +2591,21 @@ If no value is provided, the default is to only allow an administrator account c
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
+							<key>pfm_macos_min</key>
+							<string>10.15</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -2313,7 +2619,9 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -2335,7 +2643,9 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -2346,8 +2656,12 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -2357,7 +2671,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The user cannot change this value and will not be prompted.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Allow': Access is granted.
+'Deny': Access is denied.</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
@@ -2372,9 +2690,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>Comment</string>
 									<key>pfm_title</key>
@@ -2383,18 +2703,20 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
 					</array>
+					<key>pfm_title</key>
+					<string>Files and Folders: Downloads Folder</string>
 					<key>pfm_type</key>
 					<string>array</string>
 					<key>pfm_value_import_processor</key>
 					<string>com.apple.TCC.configuration-profile-policy.services</string>
 				</dict>
 				<dict>
+					<key>pfm_description</key>
+					<string>Allows the application to access files on network volumes.</string>
 					<key>pfm_description_reference</key>
 					<string>Allows the application to access files on network volumes.</string>
 					<key>pfm_macos_min</key>
@@ -2405,16 +2727,21 @@ If no value is provided, the default is to only allow an administrator account c
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
+							<key>pfm_macos_min</key>
+							<string>10.15</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -2428,7 +2755,9 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -2450,7 +2779,9 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -2461,8 +2792,12 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -2472,7 +2807,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The user cannot change this value and will not be prompted.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Allow': Access is granted.
+'Deny': Access is denied.</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
@@ -2487,9 +2826,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>Comment</string>
 									<key>pfm_title</key>
@@ -2498,18 +2839,20 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
 					</array>
+					<key>pfm_title</key>
+					<string>Files and Folders: Network Volumes</string>
 					<key>pfm_type</key>
 					<string>array</string>
 					<key>pfm_value_import_processor</key>
 					<string>com.apple.TCC.configuration-profile-policy.services</string>
 				</dict>
 				<dict>
+					<key>pfm_description</key>
+					<string>Allows the application to access files on removable volumes.</string>
 					<key>pfm_description_reference</key>
 					<string>Allows the application to access files on removable volumes.</string>
 					<key>pfm_macos_min</key>
@@ -2520,16 +2863,21 @@ If no value is provided, the default is to only allow an administrator account c
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
+							<key>pfm_macos_min</key>
+							<string>10.15</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -2543,7 +2891,9 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -2565,7 +2915,9 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -2576,8 +2928,12 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -2587,7 +2943,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The user cannot change this value and will not be prompted.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Allow': Access is granted.
+'Deny': Access is denied.</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
@@ -2602,9 +2962,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
+									<key>pfm_macos_min</key>
+									<string>10.15</string>
 									<key>pfm_name</key>
 									<string>Comment</string>
 									<key>pfm_title</key>
@@ -2613,18 +2975,20 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
 					</array>
+					<key>pfm_title</key>
+					<string>Files and Folders: Removable Volumes</string>
 					<key>pfm_type</key>
 					<string>array</string>
 					<key>pfm_value_import_processor</key>
 					<string>com.apple.TCC.configuration-profile-policy.services</string>
 				</dict>
 				<dict>
+					<key>pfm_description</key>
+					<string>Allows the application access to some files used in system administration.</string>
 					<key>pfm_description_reference</key>
 					<string>Allows the application access to some files used in system administration.</string>
 					<key>pfm_macos_min</key>
@@ -2635,16 +2999,17 @@ If no value is provided, the default is to only allow an administrator account c
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -2658,7 +3023,7 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -2680,7 +3045,7 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -2691,8 +3056,10 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -2702,7 +3069,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The user cannot change this value and will not be prompted.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Allow': Access is granted.
+'Deny': Access is denied.</string>
+									<key>pfm_macos_min</key>
+									<string>11.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
@@ -2717,7 +3088,7 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
 									<key>pfm_name</key>
@@ -2728,8 +3099,6 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
@@ -2743,7 +3112,7 @@ If no value is provided, the default is to only allow an administrator account c
 				</dict>
 				<dict>
 					<key>pfm_description</key>
-					<string>Allows the application to access data of other apps.</string>
+					<string>Specifies the policies for the app to access the data of other apps.</string>
 					<key>pfm_macos_min</key>
 					<string>14.0</string>
 					<key>pfm_name</key>
@@ -2751,13 +3120,20 @@ If no value is provided, the default is to only allow an administrator account c
 					<key>pfm_subkeys</key>
 					<array>
 						<dict>
+							<key>pfm_description</key>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
+							<key>pfm_macos_min</key>
+							<string>14.0</string>
 							<key>pfm_name</key>
 							<string>IdentityDict</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
+									<key>pfm_macos_min</key>
+									<string>14.0</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -2768,6 +3144,8 @@ If no value is provided, the default is to only allow an administrator account c
 								<dict>
 									<key>pfm_description</key>
 									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
+									<key>pfm_macos_min</key>
+									<string>14.0</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -2782,7 +3160,9 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Obtained via the command ''codesign -display -r -''.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
+									<key>pfm_macos_min</key>
+									<string>14.0</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -2791,8 +3171,12 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
 									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<key>pfm_macos_min</key>
+									<string>14.0</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_type</key>
@@ -2800,9 +3184,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The user cannot change this value and will not be prompted.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Allow': Access is granted.
+'Deny': Access is denied.</string>
 									<key>pfm_macos_min</key>
-									<string>11.0</string>
+									<string>14.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
@@ -2816,37 +3202,10 @@ If no value is provided, the default is to only allow an administrator account c
 								<dict>
 									<key>pfm_description</key>
 									<string>Not used.</string>
+									<key>pfm_macos_min</key>
+									<string>14.0</string>
 									<key>pfm_name</key>
 									<string>Comment</string>
-									<key>pfm_type</key>
-									<string>string</string>
-								</dict>
-								<dict>
-									<key>pfm_description</key>
-									<string>The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services.</string>
-									<key>pfm_name</key>
-									<string>AEReceiverIdentifier</string>
-									<key>pfm_type</key>
-									<string>string</string>
-								</dict>
-								<dict>
-									<key>pfm_description</key>
-									<string>The type of AEReceiverIdentifier value, either 'bundleID' or 'path'. This setting is required for AppleEvents service; not valid for other services.</string>
-									<key>pfm_name</key>
-									<string>AEReceiverIdentifierType</string>
-									<key>pfm_range_list</key>
-									<array>
-										<string>bundleID</string>
-										<string>path</string>
-									</array>
-									<key>pfm_type</key>
-									<string>string</string>
-								</dict>
-								<dict>
-									<key>pfm_description</key>
-									<string>The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services.</string>
-									<key>pfm_name</key>
-									<string>AEReceiverCodeRequirement</string>
 									<key>pfm_type</key>
 									<string>string</string>
 								</dict>
@@ -2855,10 +3214,16 @@ If no value is provided, the default is to only allow an administrator account c
 							<string>dictionary</string>
 						</dict>
 					</array>
+					<key>pfm_title</key>
+					<string>System Policy App Data</string>
 					<key>pfm_type</key>
 					<string>array</string>
+					<key>pfm_value_import_processor</key>
+					<string>com.apple.TCC.configuration-profile-policy.services</string>
 				</dict>
 				<dict>
+					<key>pfm_description</key>
+					<string>Allows the application to update or delete other apps.</string>
 					<key>pfm_macos_min</key>
 					<string>13.0</string>
 					<key>pfm_name</key>
@@ -2867,16 +3232,21 @@ If no value is provided, the default is to only allow an administrator account c
 					<array>
 						<dict>
 							<key>pfm_description</key>
-							<string>Keys are limited to the privacy service names listed below. Each key is an array of dictionaries describing the app or process to which access is given. In the case of conflicting specifications, the most restrictive setting (deny) will be used.</string>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
+							<key>pfm_macos_min</key>
+							<string>13.0</string>
 							<key>pfm_name</key>
-							<string>Services</string>
+							<string>IdentityDict</string>
 							<key>pfm_require</key>
 							<string>always</string>
 							<key>pfm_subkeys</key>
 							<array>
 								<dict>
 									<key>pfm_description</key>
-									<string>The bundle ID or installation path of the binary.</string>
+									<string>The bundle ID or installation path of the binary.
+Note: This value is case-sensitive.</string>
+									<key>pfm_macos_min</key>
+									<string>13.0</string>
 									<key>pfm_name</key>
 									<string>Identifier</string>
 									<key>pfm_require</key>
@@ -2890,7 +3260,9 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The type of Identifier value.</string>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
+									<key>pfm_macos_min</key>
+									<string>13.0</string>
 									<key>pfm_name</key>
 									<string>IdentifierType</string>
 									<key>pfm_range_list</key>
@@ -2912,7 +3284,9 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The designated requirement describing the code signature of this executable.</string>
+									<string>Obtain this value by running 'codesign -display -r -'.</string>
+									<key>pfm_macos_min</key>
+									<string>13.0</string>
 									<key>pfm_name</key>
 									<string>CodeRequirement</string>
 									<key>pfm_require</key>
@@ -2923,8 +3297,12 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 								<dict>
+									<key>pfm_default</key>
+									<false/>
 									<key>pfm_description</key>
-									<string>If set to true, statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<key>pfm_macos_min</key>
+									<string>13.0</string>
 									<key>pfm_name</key>
 									<string>StaticCode</string>
 									<key>pfm_title</key>
@@ -2934,7 +3312,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>The user cannot change this value and will not be prompted.</string>
+									<string>The 'Authorization' has one of the following possible values:
+'Allow': Access is granted.
+'Deny': Access is denied.</string>
+									<key>pfm_macos_min</key>
+									<string>13.0</string>
 									<key>pfm_name</key>
 									<string>Authorization</string>
 									<key>pfm_range_list</key>
@@ -2949,9 +3331,11 @@ If no value is provided, the default is to only allow an administrator account c
 								</dict>
 								<dict>
 									<key>pfm_description</key>
-									<string>Not Used</string>
+									<string>Not used.</string>
 									<key>pfm_hidden</key>
 									<string>all</string>
+									<key>pfm_macos_min</key>
+									<string>13.0</string>
 									<key>pfm_name</key>
 									<string>Comment</string>
 									<key>pfm_title</key>
@@ -2960,14 +3344,147 @@ If no value is provided, the default is to only allow an administrator account c
 									<string>string</string>
 								</dict>
 							</array>
-							<key>pfm_title</key>
-							<string>Services</string>
 							<key>pfm_type</key>
 							<string>dictionary</string>
 						</dict>
 					</array>
 					<key>pfm_title</key>
 					<string>App Management</string>
+					<key>pfm_type</key>
+					<string>array</string>
+					<key>pfm_value_import_processor</key>
+					<string>com.apple.TCC.configuration-profile-policy.services</string>
+				</dict>
+				<dict>
+					<key>pfm_description</key>
+					<string>Allows the application to control the computer remotely. Available in macOS 14.7 and later.</string>
+					<key>pfm_macos_min</key>
+					<string>14.7</string>
+					<key>pfm_name</key>
+					<string>RemoteDesktop</string>
+					<key>pfm_note</key>
+					<string>Undocumented property. Understood to only work for applications granted Persistent Content Capture entitlement from Apple.</string>
+					<key>pfm_subkeys</key>
+					<array>
+						<dict>
+							<key>pfm_description</key>
+							<string>A dictionary listing apps and the privacy policy to apply to them.</string>
+							<key>pfm_macos_min</key>
+							<string>14.7</string>
+							<key>pfm_name</key>
+							<string>IdentityDict</string>
+							<key>pfm_require</key>
+							<string>always</string>
+							<key>pfm_subkeys</key>
+							<array>
+								<dict>
+									<key>pfm_description</key>
+									<string>The bundle ID or installation path of the binary.</string>
+									<key>pfm_macos_min</key>
+									<string>14.7</string>
+									<key>pfm_name</key>
+									<string>Identifier</string>
+									<key>pfm_require</key>
+									<string>always</string>
+									<key>pfm_title</key>
+									<string>Identifier</string>
+									<key>pfm_type</key>
+									<string>string</string>
+									<key>pfm_value_placeholder</key>
+									<string>com.github.erikberglund.ProfileCreator</string>
+								</dict>
+								<dict>
+									<key>pfm_description</key>
+									<string>The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle.</string>
+									<key>pfm_macos_min</key>
+									<string>14.7</string>
+									<key>pfm_name</key>
+									<string>IdentifierType</string>
+									<key>pfm_range_list</key>
+									<array>
+										<string>bundleID</string>
+										<string>path</string>
+									</array>
+									<key>pfm_range_list_titles</key>
+									<array>
+										<string>Bundle ID</string>
+										<string>Path</string>
+									</array>
+									<key>pfm_require</key>
+									<string>always</string>
+									<key>pfm_title</key>
+									<string>Identifier Type</string>
+									<key>pfm_type</key>
+									<string>string</string>
+								</dict>
+								<dict>
+									<key>pfm_description</key>
+									<string>Obtained via the command 'codesign -display -r -'.</string>
+									<key>pfm_macos_min</key>
+									<string>14.7</string>
+									<key>pfm_name</key>
+									<string>CodeRequirement</string>
+									<key>pfm_require</key>
+									<string>always</string>
+									<key>pfm_title</key>
+									<string>Code Requirement</string>
+									<key>pfm_type</key>
+									<string>string</string>
+								</dict>
+								<dict>
+									<key>pfm_default</key>
+									<false/>
+									<key>pfm_description</key>
+									<string>If 'true', statically validate the code requirement. Used only if the process invalidates its dynamic code signature.</string>
+									<key>pfm_macos_min</key>
+									<string>14.7</string>
+									<key>pfm_name</key>
+									<string>StaticCode</string>
+									<key>pfm_title</key>
+									<string>StaticCode</string>
+									<key>pfm_type</key>
+									<string>boolean</string>
+								</dict>
+								<dict>
+									<key>pfm_description</key>
+									<string>The 'Authorization' key is an optional replacement for the 'Allowed' key, which has one of the following possible values:
+'Allow': Equivalent to a 'true' value for the 'Allowed' key
+'Deny': Equivalent to a 'false' value for the 'Allowed' key
+Note: Every payload needs to include either 'Authorization' or 'Allowed', but not both.
+Available in macOS 14.7 and later.</string>
+									<key>pfm_macos_min</key>
+									<string>14.7</string>
+									<key>pfm_name</key>
+									<string>Authorization</string>
+									<key>pfm_range_list</key>
+									<array>
+										<string>Allow</string>
+										<string>Deny</string>
+									</array>
+									<key>pfm_type</key>
+									<string>string</string>
+								</dict>
+								<dict>
+									<key>pfm_description</key>
+									<string>Not used.</string>
+									<key>pfm_hidden</key>
+									<string>all</string>
+									<key>pfm_macos_min</key>
+									<string>14.7</string>
+									<key>pfm_name</key>
+									<string>Comment</string>
+									<key>pfm_title</key>
+									<string>Comment</string>
+									<key>pfm_type</key>
+									<string>string</string>
+								</dict>
+							</array>
+							<key>pfm_type</key>
+							<string>dictionary</string>
+						</dict>
+					</array>
+					<key>pfm_title</key>
+					<string>Remote Desktop</string>
 					<key>pfm_type</key>
 					<string>array</string>
 					<key>pfm_value_import_processor</key>
@@ -2991,6 +3508,6 @@ If no value is provided, the default is to only allow an administrator account c
 	<key>pfm_user_approved</key>
 	<true/>
 	<key>pfm_version</key>
-	<integer>8</integer>
+	<integer>9</integer>
 </dict>
 </plist>
